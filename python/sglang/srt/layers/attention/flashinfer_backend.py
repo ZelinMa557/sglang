@@ -1233,7 +1233,7 @@ class FlashInferIndicesUpdaterPrefill:
             use_sliding_window_kv_pool = False
             is_sliding_window_wrapper = wrapper_id == 0
             if self.is_hybrid_unified:
-                is_sliding_window_wrapper = self.token_to_kv_pool_allocator.is_sliding_window(wrapper_id)
+                is_sliding_window_wrapper = self.token_to_kv_pool_allocator.is_swa_layer(wrapper_id)
             if is_sliding_window_wrapper:
                 # window attention use paged only
                 paged_kernel_lens = torch.minimum(

@@ -73,6 +73,10 @@ class BaseTpWorker(ABC):
     @property
     def is_hybrid(self) -> bool:
         return self.model_runner.is_hybrid is not None
+    
+    @property
+    def is_hybrid_unified(self) -> bool:
+        return self.model_runner.is_hybrid_unified
 
     def get_tokens_per_layer_info(self):
         return (

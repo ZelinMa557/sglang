@@ -379,7 +379,7 @@ class PrefillAdder:
     @property
     def rem_total_tokens(self):
         if self.is_hybrid_unified:
-            available_and_evictable = min(
+            available_and_evictable = (
                 self.token_to_kv_pool_allocator.available_size()
                 + self.tree_cache.evictable_size()
             )
@@ -406,7 +406,7 @@ class PrefillAdder:
     @property
     def cur_rem_tokens(self):
         if self.is_hybrid_unified:
-            available_and_evictable = min(
+            available_and_evictable = (
                 self.token_to_kv_pool_allocator.available_size()
                 + self.tree_cache.evictable_size()
             )

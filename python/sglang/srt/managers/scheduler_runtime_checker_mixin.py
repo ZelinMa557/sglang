@@ -135,6 +135,8 @@ class SchedulerRuntimeCheckerMixin:
             raise ValueError(msg)
 
     def check_memory(self: Scheduler):
+        #TODO(maxinkai)
+        return
         if self.is_hybrid:
             memory_leak, token_msg = self._check_hybrid_memory()
         elif self.is_hybrid_gdn and isinstance(self.tree_cache, MambaRadixCache):

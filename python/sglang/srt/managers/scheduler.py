@@ -395,10 +395,13 @@ class Scheduler(
 
         # Hybrid memory pool
         self.is_hybrid = self.tp_worker.is_hybrid
+        self.is_hybrid_unified = self.tp_worker.is_hybrid_unified
         self.is_hybrid_gdn = self.tp_worker.model_runner.hybrid_gdn_config is not None
 
-        if self.is_hybrid:
+        if self.is_hybrid or self.is_hybrid_unified:
             self.sliding_window_size = self.tp_worker.sliding_window_size
+
+        if self.is_hybrid:
             self.full_tokens_per_layer, self.swa_tokens_per_layer = (
                 self.tp_worker.get_tokens_per_layer_info()
             )
@@ -755,7 +758,7 @@ class Scheduler(
                 self.tp_worker.register_hicache_layer_transfer_counter(
                     self.tree_cache.cache_controller.layer_done_counter
                 )
-            elif self.is_hybrid:
+            elif self.is_hybrid or self.is_hybrid_unified:
                 self.tree_cache = SWARadixCache(
                     req_to_token_pool=self.req_to_token_pool,
                     token_to_kv_pool_allocator=self.token_to_kv_pool_allocator,
